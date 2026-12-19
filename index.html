@@ -1,78 +1,1549 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VICE CITY RUN — Browser Game</title>
+<title>AtlasPay | Premium Global Finance</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
-#game{display:block;width:100vw;height:100vh;background:#172b32}
-.hud{position:fixed;top:14px;left:14px;z-index:2;display:flex;gap:10px;flex-wrap:wrap}
-.panel{background:#07111ddd;border:1px solid #43e5d0;border-radius:12px;padding:10px 14px;box-shadow:0 5px 20px #0008}
-.panel b{color:#43e5d0}.help{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);text-align:center;background:#07111ddd;border:1px solid #ffffff30;border-radius:12px;padding:9px 14px;font-size:13px;color:#dbeafe}
-#msg{position:fixed;top:90px;left:50%;transform:translateX(-50%);background:#07111dee;border:1px solid #ffca65;border-radius:12px;padding:12px 18px;display:none;text-align:center}
-#touch{position:fixed;bottom:75px;right:16px;display:none;gap:8px;z-index:3}
-#touch button{width:58px;height:58px;border:1px solid #7cebdd;background:#07111ddd;color:white;border-radius:14px;font-size:22px}
-@media(max-width:700px){.help{bottom:8px;font-size:11px}#touch{display:flex}.hud{top:8px;left:8px}.panel{padding:8px 10px;font-size:12px}}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --blue: #1756e8;
+    --dark: #101a35;
+    --red: #ed4055;
+    --light: #f4f6fc;
+    --white: #ffffff;
+    --muted: #8993a8;
+    --border: #e8ebf3;
+    --green: #0d9b72;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--light);
+    color: var(--dark);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    background: #101a35;
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 45px;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg,#ed4055,#1756e8);
+}
+
+.brand small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #9ba9c4;
+    margin-top: 3px;
+}
+
+.nav-title {
+    color: #7786a4;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 15px 10px;
+}
+
+.nav {
+    display: grid;
+    gap: 8px;
+}
+
+.nav button {
+    border: none;
+    background: transparent;
+    color: #aab6cb;
+    padding: 14px;
+    text-align: left;
+    border-radius: 11px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav button:hover,
+.nav button.active {
+    background: linear-gradient(100deg,#1756e8,#ed4055);
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 17px;
+    background: #192847;
+    border: 1px solid #2b3b5b;
+    border-radius: 14px;
+    font-size: 11px;
+    line-height: 1.8;
+    color: #c1cde0;
+}
+
+/* MAIN */
+
+.main {
+    min-width: 0;
+}
+
+.topbar {
+    height: 76px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--blue);
+    background: #e9efff;
+}
+
+.content {
+    padding: 32px;
+    max-width: 1550px;
+    margin: auto;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.heading p,
+.page-desc {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.page-title {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.page-desc {
+    margin-bottom: 25px;
+}
+
+/* DASHBOARD */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 22px;
+}
+
+.balance-card {
+    padding: 28px;
+    color: white;
+    border-radius: 20px;
+    background:
+    radial-gradient(circle at 90% 0%,#ed4055,transparent 35%),
+    linear-gradient(120deg,#101a35,#1756e8);
+    min-height: 220px;
+    box-shadow: 0 15px 35px #1756e822;
+}
+
+.balance-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #dbe5ff;
+    font-size: 12px;
+}
+
+.balance-top button {
+    padding: 8px 12px;
+    color: white;
+    background: #ffffff20;
+    border: 1px solid #ffffff55;
+    border-radius: 8px;
+    font-size: 10px;
+}
+
+.balance {
+    font-size: 39px;
+    font-weight: 900;
+    margin: 25px 0 7px;
+}
+
+.balance-card small {
+    color: #cbd8ef;
+    font-size: 10px;
+}
+
+.balance-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
+    font-size: 10px;
+}
+
+/* CURRENCIES */
+
+.currency-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.currency-tile {
+    background: white;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.currency-tile b {
+    font-size: 11px;
+}
+
+.currency-tile strong {
+    display: block;
+    margin: 9px 0;
+    font-size: 15px;
+}
+
+.currency-tile small {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* BANK CARD */
+
+.section-label {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.bank-card {
+    padding: 25px;
+    min-height: 220px;
+    border-radius: 19px;
+    color: white;
+    background:
+    radial-gradient(circle at 90% 10%,#ed4055,transparent 35%),
+    linear-gradient(130deg,#14284e,#1756e8,#44285e);
+    box-shadow: 0 15px 35px #1756e822;
+}
+
+.card-top,
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-top {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.chip {
+    width: 40px;
+    height: 30px;
+    margin-top: 28px;
+    border-radius: 7px;
+    background: linear-gradient(135deg,#fff0bd,#b7a16e);
+}
+
+.card-number {
+    font-size: 17px;
+    letter-spacing: 3px;
+    margin-top: 22px;
+}
+
+.card-bottom {
+    margin-top: 23px;
+    font-size: 10px;
+}
+
+.card-bottom small {
+    display: block;
+    font-size: 8px;
+    color: #d6d9ed;
+    margin-bottom: 5px;
+}
+
+.mastercard {
+    display: flex;
+}
+
+.mastercard i {
+    width: 25px;
+    height: 25px;
+    background: #ed4055;
+    border-radius: 50%;
+}
+
+.mastercard i + i {
+    background: #f7a83d;
+    margin-left: -10px;
+}
+
+/* PANELS */
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 22px;
+    min-width: 0;
+    box-shadow: 0 5px 20px #17243b06;
+}
+
+.panel h2 {
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 14px;
+    margin: 23px 0;
+}
+
+.quick-action {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.quick-action:hover {
+    transform: translateY(-4px);
+    border-color: var(--red);
+    box-shadow: 0 10px 25px #ed405515;
+}
+
+.quick-action span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 10px;
+    color: var(--blue);
+}
+
+.lower-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 20px;
+}
+
+.transaction,
+.country-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.transaction:last-child,
+.country-row:last-child {
+    border: none;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.in {
+    color: var(--green);
+    font-weight: 800;
+}
+
+.out {
+    color: var(--red);
+    font-weight: 800;
+}
+
+/* BUTTONS */
+
+.primary {
+    background: linear-gradient(100deg,#1756e8,#ed4055);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    padding: 13px 17px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.primary:hover {
+    opacity: .9;
+}
+
+.secondary {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.full {
+    width: 100%;
+}
+
+/* FORMS */
+
+.columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    font-size: 12px;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--blue);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.notice {
+    background: #fff2f3;
+    border: 1px solid #ffd6db;
+    color: #a52a3c;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-bottom: 17px;
+}
+
+.result {
+    display: none;
+    background: #e9f8f1;
+    color: #087a56;
+    padding: 13px;
+    border-radius: 9px;
+    margin-top: 13px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* CHAT */
+
+.chat-layout {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 20px;
+}
+
+.chat-panel {
+    height: 460px;
+    display: flex;
+    flex-direction: column;
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px 0;
+}
+
+.bubble {
+    max-width: 85%;
+    padding: 13px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.bot {
+    background: #f0f3fa;
+    align-self: flex-start;
+}
+
+.user {
+    background: #e8efff;
+    align-self: flex-end;
+}
+
+.chat-form {
+    display: flex;
+    gap: 9px;
+    border-top: 1px solid var(--border);
+    padding-top: 13px;
+}
+
+.chat-form input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+    font-size: 12px;
+}
+
+.chat-form button {
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 0 18px;
+}
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 13px;
+}
+
+.suggestions button {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 8px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    padding: 30px;
+}
+
+/* MOBILE */
+
+@media(max-width:1000px) {
+    .dashboard-grid,
+    .lower-grid,
+    .chat-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:700px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        padding: 13px;
+        min-height: auto;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .brand {
+        margin-bottom: 12px;
+    }
+
+    .nav-title,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+    }
+
+    .nav button {
+        white-space: nowrap;
+        padding: 10px;
+        font-size: 10px;
+    }
+
+    .topbar {
+        height: 60px;
+        padding: 0 15px;
+    }
+
+    .content {
+        padding: 20px 13px;
+    }
+
+    .columns {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .currency-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .balance {
+        font-size: 30px;
+    }
+}
 </style>
 </head>
+
 <body>
-<canvas id="game"></canvas>
-<div class="hud">
- <div class="panel">💵 CASH: <b id="cash">$0</b></div>
- <div class="panel">⭐ LEVEL: <b id="level">1</b></div>
- <div class="panel">🚘 SPEED: <b id="speed">0</b></div>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">A</div>
+        <div>
+            AtlasPay
+            <small>GLOBAL FINANCE</small>
+        </div>
+    </div>
+
+    <div class="nav-title">MAIN MENU</div>
+
+    <nav class="nav">
+        <button class="active" data-page="overview">▦ Overview</button>
+        <button data-page="card">▣ My Card</button>
+        <button data-page="transfer">↗ Transfers</button>
+        <button data-page="exchange">⇄ Exchange</button>
+        <button data-page="countries">◎ Countries</button>
+        <button data-page="assistant">✦ AI Support</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <b>AtlasPay Premium</b>
+        <p>Your global financial experience starts here.</p>
+    </div>
+
+</aside>
+
+<div class="main">
+
+<header class="topbar">
+    <p>Workspace / <b id="breadcrumb">Overview</b></p>
+
+    <div class="profile">
+        <div class="avatar">AM</div>
+        Alex Morgan
+    </div>
+</header>
+
+<main class="content">
+
+<!-- OVERVIEW -->
+
+<section class="page active" id="page-overview">
+
+    <div class="heading">
+        <h1>Welcome back, Alex 👋</h1>
+        <p>Manage your global finances from one powerful dashboard.</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div>
+
+            <div class="balance-card">
+
+                <div class="balance-top">
+                    Total Wallet Balance
+                    <button id="toggleBalance">Hide Balance</button>
+                </div>
+
+                <div class="balance" id="balance">$8,420.50</div>
+
+                <small>Illustrative wallet balance · USD</small>
+
+                <div class="balance-footer">
+                    <span>DEMO WALLET<br><b>AT-2048-001</b></span>
+                    <span>STATUS<br><b>● ACTIVE DEMO</b></span>
+                </div>
+
+            </div>
+
+            <div class="currency-grid" id="currencyGrid"></div>
+
+        </div>
+
+        <div>
+
+            <h2 class="section-label">Your Virtual Card</h2>
+
+            <div class="bank-card">
+
+                <div class="card-top">
+                    <b>ATLASPAY</b>
+                    <span>GLOBAL · DEMO</span>
+                </div>
+
+                <div class="chip"></div>
+
+                <div class="card-number">
+                    •••• &nbsp; •••• &nbsp; •••• &nbsp; 4821
+                </div>
+
+                <div class="card-bottom">
+                    <div>
+                        <small>CARDHOLDER</small>
+                        <b>ALEX MORGAN</b>
+                    </div>
+
+                    <div>
+                        <small>VALID THRU</small>
+                        <b>MM/YY</b>
+                    </div>
+
+                    <div class="mastercard">
+                        <i></i><i></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="secondary" data-go="card">Manage Card →</button>
+            <button class="secondary" id="quickFreeze">Freeze Card</button>
+
+            <p class="muted">Fictional card design for educational use.</p>
+
+        </div>
+
+    </div>
+
+    <div class="quick-actions">
+
+        <button class="quick-action" data-go="transfer">
+            <span>↗</span>Send Money
+        </button>
+
+        <button class="quick-action" data-go="exchange">
+            <span>⇄</span>Exchange Currency
+        </button>
+
+        <button class="quick-action" data-go="card">
+            <span>▣</span>Manage Card
+        </button>
+
+        <button class="quick-action" data-go="assistant">
+            <span>✦</span>AI Assistant
+        </button>
+
+    </div>
+
+    <div class="lower-grid">
+
+        <div class="panel">
+            <h2>Recent Transactions</h2>
+            <div id="transactions"></div>
+        </div>
+
+        <div class="panel">
+            <h2>Global Destinations</h2>
+            <div id="destinations"></div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CARD -->
+
+<section class="page" id="page-card">
+
+    <h1 class="page-title">My Virtual Card</h1>
+    <p class="page-desc">Manage your digital card settings.</p>
+
+    <div class="notice">
+        Educational demo only. This is not a real bank card and cannot make payments.
+    </div>
+
+    <div class="columns">
+
+        <div>
+            <div class="bank-card">
+                <div class="card-top">
+                    <b>ATLASPAY</b>
+                    <span>GLOBAL · DEMO</span>
+                </div>
+
+                <div class="chip"></div>
+
+                <div class="card-number">
+                    0000 &nbsp; 0000 &nbsp; 0000 &nbsp; 4821
+                </div>
+
+                <div class="card-bottom">
+                    <div>
+                        <small>CARDHOLDER</small>
+                        <b>ALEX MORGAN</b>
+                    </div>
+                    <div>
+                        <small>VALID THRU</small>
+                        <b>MM/YY</b>
+                    </div>
+                    <div class="mastercard">
+                        <i></i><i></i>
+                    </div>
+                </div>
+            </div>
+
+            <button class="secondary" id="copyCard">Copy Sample Number</button>
+            <button class="secondary" id="freezeCard">Freeze Card</button>
+
+            <div class="result" id="cardStatus"></div>
+        </div>
+
+        <div class="panel">
+            <h2>Card Preferences</h2>
+
+            <div class="country-row">
+                <span>Online Payments</span><b>Enabled</b>
+            </div>
+
+            <div class="country-row">
+                <span>International Payments</span><b>Enabled</b>
+            </div>
+
+            <div class="country-row">
+                <span>Contactless</span><b>Enabled</b>
+            </div>
+
+            <div class="country-row">
+                <span>ATM Withdrawals</span><b>Demo only</b>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TRANSFERS -->
+
+<section class="page" id="page-transfer">
+
+    <h1 class="page-title">International Transfers</h1>
+    <p class="page-desc">Send money around the world (simulation).</p>
+
+    <div class="columns">
+
+        <div class="panel">
+
+            <div class="notice">
+                This is a demonstration. No real money will be transferred.
+            </div>
+
+            <form id="transferForm">
+
+                <div class="field">
+                    <label>Recipient Full Name</label>
+                    <input id="recipient" placeholder="Enter recipient name" required>
+                </div>
+
+                <div class="field">
+                    <label>Email or Phone</label>
+                    <input id="contact" placeholder="name@example.com" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="field">
+                        <label>Amount</label>
+                        <input id="amount" type="number" min="0.01" step="0.01" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Currency</label>
+                        <select id="sendCurrency"></select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Destination Country</label>
+                    <select id="destinationSelect"></select>
+                </div>
+
+                <button class="primary full">Review Transfer</button>
+
+                <div class="result" id="transferResult"></div>
+
+            </form>
+
+        </div>
+
+        <div class="panel">
+            <h2>Transfer Information</h2>
+
+            <div class="country-row">
+                <span>Service Fee</span><b>Demo only</b>
+            </div>
+
+            <div class="country-row">
+                <span>Delivery Time</span><b>Simulation</b>
+            </div>
+
+            <div class="country-row">
+                <span>Reference</span><b>Generated locally</b>
+            </div>
+
+            <div class="country-row">
+                <span>Payment Connection</span><b>Not connected</b>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXCHANGE -->
+
+<section class="page" id="page-exchange">
+
+    <h1 class="page-title">Currency Exchange</h1>
+    <p class="page-desc">Convert currencies using sample rates.</p>
+
+    <div class="columns">
+
+        <div class="panel">
+
+            <div class="notice">
+                Sample exchange rates only. These are not live market rates.
+            </div>
+
+            <div class="field">
+                <label>Amount</label>
+                <input type="number" id="exchangeAmount" value="100" min="0">
+            </div>
+
+            <div class="form-row">
+                <div class="field">
+                    <label>From</label>
+                    <select id="fromCurrency"></select>
+                </div>
+
+                <div class="field">
+                    <label>To</label>
+                    <select id="toCurrency"></select>
+                </div>
+            </div>
+
+            <div style="background:#f0f4ff;padding:20px;border-radius:12px;margin-bottom:15px">
+                <span class="muted">Estimated Result</span>
+                <h1 id="exchangeResult" style="margin-top:10px">€92.00</h1>
+            </div>
+
+            <button class="primary full" id="calculate">Calculate Exchange</button>
+
+        </div>
+
+        <div class="panel">
+            <h2>Sample Currency Rates</h2>
+            <div id="rates"></div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COUNTRIES -->
+
+<section class="page" id="page-countries">
+
+    <h1 class="page-title">World Country Directory</h1>
+    <p class="page-desc">Explore countries, currencies and calling codes.</p>
+
+    <div class="panel">
+        <div class="field">
+            <label>Search Country</label>
+            <input id="countrySearch" placeholder="Search Somalia, EUR, +44...">
+        </div>
+
+        <div id="countryResults"></div>
+    </div>
+
+</section>
+
+<!-- AI -->
+
+<section class="page" id="page-assistant">
+
+    <h1 class="page-title">AtlasPay AI Assistant ✦</h1>
+    <p class="page-desc">Your digital customer support assistant.</p>
+
+    <div class="chat-layout">
+
+        <div class="panel chat-panel">
+
+            <h2>Smart Customer Support</h2>
+
+            <div class="messages" id="messages">
+                <div class="bubble bot">
+                    Hello! 👋 Welcome to AtlasPay Support.
+                    I can help with transfers, currencies, cards and online safety.
+                    How can I help you today?
+                </div>
+            </div>
+
+            <div class="suggestions">
+                <button data-prompt="How do I make a transfer?">Transfers</button>
+                <button data-prompt="Which currencies are supported?">Currencies</button>
+                <button data-prompt="Is this Mastercard real?">Card</button>
+                <button data-prompt="How can I stay safe online?">Security</button>
+            </div>
+
+            <form class="chat-form" id="chatForm">
+                <input id="chatInput" placeholder="Ask your question..." required>
+                <button>Send</button>
+            </form>
+
+        </div>
+
+        <div class="panel">
+            <h2>AI Support Features</h2>
+
+            <div class="country-row">
+                <span>Transfer Guidance</span><b>Available</b>
+            </div>
+
+            <div class="country-row">
+                <span>Currency Help</span><b>Available</b>
+            </div>
+
+            <div class="country-row">
+                <span>Card Safety</span><b>Available</b>
+            </div>
+
+            <div class="country-row">
+                <span>Live Banking Access</span><b>No</b>
+            </div>
+
+            <p class="muted" style="line-height:1.8;margin-top:15px">
+                This version uses a local scripted assistant.
+                A real AI requires a secure backend and AI API.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<div class="footer">
+    AtlasPay © 2026 · Premium Global Finance · Educational Demo
 </div>
-<div id="msg">MISSION: Drive to the glowing marker!</div>
-<div class="help">WASD / Arrow keys = drive · SPACE = brake · Collect the glowing checkpoints · Avoid buildings!</div>
-<div id="touch">
- <button data-k="ArrowLeft">◀</button><button data-k="ArrowUp">▲</button>
- <button data-k="ArrowDown">▼</button><button data-k="ArrowRight">▶</button>
+
+</main>
 </div>
+</div>
+
 <script>
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-let W,H,keys={},cash=0,level=1,speed=0,angle=0,car={x:0,y:0},camera={x:0,y:0};
-const world={w:2400,h:1800},roads=[],buildings=[];
-function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);W=innerWidth;H=innerHeight}
-addEventListener('resize',resize);resize();
-for(let x=150;x<world.w;x+=300)roads.push({x:x-42,y:0,w:84,h:world.h});
-for(let y=150;y<world.h;y+=300)roads.push({x:0,y:y-42,w:world.w,h:84});
-for(let x=25;x<world.w-100;x+=300)for(let y=25;y<world.h-100;y+=300){
- buildings.push({x:x+65,y:y+65,w:145+Math.random()*35,h:145+Math.random()*35,c:['#35475a','#4b5368','#38575a','#55516a'][Math.floor(Math.random()*4)]});
+
+/* DATABASE */
+
+const currencies = [
+["USD","US Dollar","🇺🇸",1],
+["EUR","Euro","🇪🇺",0.92],
+["GBP","British Pound","🇬🇧",0.79],
+["SOS","Somali Shilling","🇸🇴",570],
+["KES","Kenyan Shilling","🇰🇪",129.5],
+["AED","UAE Dirham","🇦🇪",3.67],
+["CAD","Canadian Dollar","🇨🇦",1.36],
+["AUD","Australian Dollar","🇦🇺",1.52],
+["INR","Indian Rupee","🇮🇳",83.1],
+["JPY","Japanese Yen","🇯🇵",150.2],
+["CNY","Chinese Yuan","🇨🇳",7.24],
+["NGN","Nigerian Naira","🇳🇬",1500],
+["ZAR","South African Rand","🇿🇦",18.4],
+["TRY","Turkish Lira","🇹🇷",32.5],
+["SAR","Saudi Riyal","🇸🇦",3.75],
+["QAR","Qatari Riyal","🇶🇦",3.64],
+["CHF","Swiss Franc","🇨🇭",0.89],
+["SGD","Singapore Dollar","🇸🇬",1.35],
+["NZD","New Zealand Dollar","🇳🇿",1.64]
+];
+
+const countries = [
+["🇸🇴","Somalia","SOS","+252"],
+["🇰🇪","Kenya","KES","+254"],
+["🇺🇸","United States","USD","+1"],
+["🇬🇧","United Kingdom","GBP","+44"],
+["🇨🇦","Canada","CAD","+1"],
+["🇦🇺","Australia","AUD","+61"],
+["🇦🇪","United Arab Emirates","AED","+971"],
+["🇸🇦","Saudi Arabia","SAR","+966"],
+["🇮🇳","India","INR","+91"],
+["🇯🇵","Japan","JPY","+81"],
+["🇨🇳","China","CNY","+86"],
+["🇳🇬","Nigeria","NGN","+234"],
+["🇿🇦","South Africa","ZAR","+27"],
+["🇪🇹","Ethiopia","ETB","+251"],
+["🇹🇿","Tanzania","TZS","+255"],
+["🇺🇬","Uganda","UGX","+256"],
+["🇩🇪","Germany","EUR","+49"],
+["🇫🇷","France","EUR","+33"],
+["🇮🇹","Italy","EUR","+39"],
+["🇪🇸","Spain","EUR","+34"],
+["🇨🇭","Switzerland","CHF","+41"],
+["🇸🇬","Singapore","SGD","+65"],
+["🇧🇷","Brazil","BRL","+55"],
+["🇲🇽","Mexico","MXN","+52"],
+["🇪🇬","Egypt","EGP","+20"],
+["🇳🇿","New Zealand","NZD","+64"],
+["🇹🇷","Türkiye","TRY","+90"],
+["🇶🇦","Qatar","QAR","+974"],
+["🇰🇼","Kuwait","KWD","+965"],
+["🇲🇾","Malaysia","MYR","+60"],
+["🇵🇭","Philippines","PHP","+63"],
+["🇮🇩","Indonesia","IDR","+62"]
+];
+
+const $ = id => document.getElementById(id);
+
+/* NAVIGATION */
+
+function navigate(page) {
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.toggle("active",p.id === "page-"+page);
+    });
+
+    document.querySelectorAll("[data-page]").forEach(b => {
+        b.classList.toggle("active",b.dataset.page === page);
+    });
+
+    $("breadcrumb").textContent =
+        page.charAt(0).toUpperCase()+page.slice(1);
+
+    window.scrollTo({top:0,behavior:"smooth"});
 }
-car.x=world.w/2;car.y=world.h/2;
-let target={x:350,y:350};
-function newTarget(){target={x:100+Math.random()*(world.w-200),y:100+Math.random()*(world.h-200)}}
-function hitBuilding(x,y){return buildings.some(b=>x>b.x-13&&x<b.x+b.w+13&&y>b.y-13&&y<b.y+b.h+13)}
-function update(){
- const accel=keys.ArrowUp||keys.w, reverse=keys.ArrowDown||keys.s,left=keys.ArrowLeft||keys.a,right=keys.ArrowRight||keys.d;
- if(accel)speed=Math.min(speed+0.16,6.5);else if(reverse)speed=Math.max(speed-0.13,-2.7);else speed*=0.975;
- if(keys[' '])speed*=0.88;
- if(left)angle-=0.045*(speed>=0?1:-1);if(right)angle+=0.045*(speed>=0?1:-1);
- let nx=car.x+Math.cos(angle)*speed,ny=car.y+Math.sin(angle)*speed;
- if(!hitBuilding(nx,ny)){car.x=nx;car.y=ny}else speed*=-0.25;
- car.x=Math.max(15,Math.min(world.w-15,car.x));car.y=Math.max(15,Math.min(world.h-15,car.y));
- if(Math.hypot(car.x-target.x,car.y-target.y)<42){cash+=100;level++;newTarget();document.getElementById('msg').style.display='block';document.getElementById('msg').textContent='MISSION COMPLETE! +$100 — Find the next marker!';setTimeout(()=>document.getElementById('msg').style.display='none',1800)}
- camera.x=car.x-W/2;camera.y=car.y-H/2;
- document.getElementById('cash').textContent='$'+cash;document.getElementById('level').textContent=level;document.getElementById('speed').textContent=Math.round(Math.abs(speed)*20);
+
+document.querySelectorAll("[data-page]").forEach(button => {
+    button.addEventListener("click",() => navigate(button.dataset.page));
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+    button.addEventListener("click",() => navigate(button.dataset.go));
+});
+
+/* CURRENCY CARDS */
+
+const walletItems = [
+["🇺🇸","USD","2,450.00"],
+["🇪🇺","EUR","1,200.00"],
+["🇬🇧","GBP","850.50"],
+["🇸🇴","SOS","125,000"],
+["🇰🇪","KES","125,000"],
+["🇦🇪","AED","3,670"]
+];
+
+$("currencyGrid").innerHTML = walletItems.map(item => `
+    <div class="currency-tile">
+        <b>${item[0]} ${item[1]}</b>
+        <strong>${item[2]}</strong>
+        <small>Sample wallet amount</small>
+    </div>
+`).join("");
+
+/* TRANSACTIONS */
+
+const demoTransactions = [
+["Online purchase · Demo","Today · 10:42","− $42.00","out"],
+["Sample wallet top-up","Yesterday · 16:20","+ $250.00","in"],
+["Coffee shop · Demo","Dec 10 · 09:15","− $6.50","out"]
+];
+
+let transactions = [];
+
+try {
+    transactions = JSON.parse(localStorage.getItem("atlas_transactions")) || [];
+} catch {
+    transactions = [];
 }
-function draw(){
- ctx.clearRect(0,0,W,H);ctx.save();ctx.translate(-camera.x,-camera.y);
- ctx.fillStyle='#183b35';ctx.fillRect(0,0,world.w,world.h);
- // road grid
- roads.forEach(r=>{ctx.fillStyle='#303943';ctx.fillRect(r.x,r.y,r.w,r.h);ctx.strokeStyle='#d5c77a';ctx.lineWidth=3;ctx.setLineDash([18,18]);ctx.beginPath();if(r.w>r.h){ctx.moveTo(r.x,r.y+r.h/2);ctx.lineTo(r.x+r.w,r.y+r.h/2)}else{ctx.moveTo(r.x+r.w/2,r.y);ctx.lineTo(r.x+r.w/2,r.y+r.h)}ctx.stroke();ctx.setLineDash([])});
- // buildings and parks
- buildings.forEach(b=>{ctx.fillStyle='#10231f';ctx.fillRect(b.x+8,b.y+10,b.w,b.h);ctx.fillStyle=b.c;ctx.fillRect(b.x,b.y,b.w,b.h);ctx.fillStyle='#ffffff20';for(let xx=b.x+15;xx<b.x+b.w-8;xx+=28)for(let yy=b.y+15;yy<b.y+b.h-8;yy+=28)ctx.fillRect(xx,yy,10,10)});
- // mission marker
- const pulse=18+Math.sin(Date.now()/180)*5;ctx.strokeStyle='#ffd166';ctx.lineWidth=5;ctx.beginPath();ctx.arc(target.x,target.y,pulse,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(target.x,target.y,7,0,Math.PI*2);ctx.fill();
- // player car
- ctx.translate(car.x,car.y);ctx.rotate(angle);ctx.fillStyle='#071018';ctx.fillRect(-19,-12,42,28);ctx.fillStyle='#12cdb5';ctx.fillRect(-20,-10,40,20);ctx.fillStyle='#bdefff';ctx.fillRect(1,-8,11,16);ctx.fillStyle='#ffdf80';ctx.fillRect(15,-7,5,5);ctx.fillRect(15,2,5,5);ctx.restore();
- // minimap
- const mw=130,mh=98,mx=W-mw-15,my=15;ctx.fillStyle='#07111ddd';ctx.fillRect(mx,my,mw,mh);ctx.strokeStyle='#6ce7d7';ctx.strokeRect(mx,my,mw,mh);ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(mx+target.x/world.w*mw,my+target.y/world.h*mh,4,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(mx+car.x/world.w*mw,my+car.y/world.h*mh,4,0,7);ctx.fill();
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[char]));
 }
-function loop(){update();draw();requestAnimationFrame(loop)}loop();
-addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault()});
-addEventListener('keyup',e=>keys[e.key]=false);
-document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+
+function renderTransactions() {
+    const list = transactions.length ? transactions : demoTransactions;
+
+    $("transactions").innerHTML = list.map(t => `
+        <div class="transaction">
+            <div>
+                <b>${escapeHTML(t[0])}</b>
+                <div class="muted">${escapeHTML(t[1])}</div>
+            </div>
+            <span class="${t[3]}">${escapeHTML(t[2])}</span>
+        </div>
+    `).join("");
+}
+
+renderTransactions();
+
+/* DESTINATIONS */
+
+$("destinations").innerHTML = countries.slice(0,6).map(c => `
+    <div class="country-row">
+        <span>${c[0]} ${c[1]}</span>
+        <b>${c[2]}</b>
+    </div>
+`).join("");
+
+/* BALANCE */
+
+let balanceHidden = false;
+
+$("toggleBalance").addEventListener("click",() => {
+    balanceHidden = !balanceHidden;
+
+    $("balance").textContent = balanceHidden
+        ? "••••••••"
+        : "$8,420.50";
+
+    $("toggleBalance").textContent = balanceHidden
+        ? "Show Balance"
+        : "Hide Balance";
+});
+
+/* CARD */
+
+let frozen = localStorage.getItem("atlas_card_frozen") === "true";
+
+function updateCard() {
+    $("freezeCard").textContent = frozen ? "Unfreeze Card" : "Freeze Card";
+    $("quickFreeze").textContent = frozen ? "Unfreeze Card" : "Freeze Card";
+
+    $("cardStatus").style.display = "block";
+    $("cardStatus").textContent = frozen
+        ? "Card Status: Frozen (Demo)"
+        : "Card Status: Active (Demo)";
+}
+
+function toggleFreeze() {
+    frozen = !frozen;
+    localStorage.setItem("atlas_card_frozen",frozen);
+    updateCard();
+}
+
+$("freezeCard").addEventListener("click",toggleFreeze);
+$("quickFreeze").addEventListener("click",toggleFreeze);
+
+$("copyCard").addEventListener("click",async () => {
+    try {
+        await navigator.clipboard.writeText("0000 0000 0000 4821");
+        $("copyCard").textContent = "Copied!";
+    } catch {
+        $("copyCard").textContent = "Sample: 0000 0000 0000 4821";
+    }
+});
+
+updateCard();
+
+/* SELECTORS */
+
+function fillCurrencySelect(id) {
+    $(id).innerHTML = currencies.map(c => `
+        <option value="${c[0]}">${c[2]} ${c[0]} — ${c[1]}</option>
+    `).join("");
+}
+
+["sendCurrency","fromCurrency","toCurrency"].forEach(fillCurrencySelect);
+
+$("fromCurrency").value = "USD";
+$("toCurrency").value = "EUR";
+
+$("destinationSelect").innerHTML = countries.map(c => `
+    <option value="${escapeHTML(c[1])}">
+        ${c[0]} ${escapeHTML(c[1])} (${escapeHTML(c[2])})
+    </option>
+`).join("");
+
+/* EXCHANGE */
+
+$("rates").innerHTML = currencies.slice(1).map(c => `
+    <div class="country-row">
+        <span>${c[2]} ${c[1]}</span>
+        <b>${c[3]} ${c[0]}</b>
+    </div>
+`).join("");
+
+function formatMoney(amount,currency) {
+    try {
+        return new Intl.NumberFormat("en-US",{
+            style:"currency",
+            currency:currency,
+            maximumFractionDigits:2
+        }).format(amount);
+    } catch {
+        return amount.toFixed(2)+" "+currency;
+    }
+}
+
+function convertCurrency() {
+    const amount = Number($("exchangeAmount").value);
+    const from = currencies.find(c => c[0] === $("fromCurrency").value);
+    const to = currencies.find(c => c[0] === $("toCurrency").value);
+
+    if (!Number.isFinite(amount) || amount < 0) {
+        $("exchangeResult").textContent = "Enter a valid amount";
+        return;
+    }
+
+    $("exchangeResult").textContent =
+        formatMoney((amount/from[3])*to[3],to[0]);
+}
+
+$("calculate").addEventListener("click",convertCurrency);
+
+["exchangeAmount","fromCurrency","toCurrency"].forEach(id => {
+    $(id).addEventListener("input",convertCurrency);
+});
+
+convertCurrency();
+
+/* COUNTRY SEARCH */
+
+function searchCountries(query="") {
+    const term = query.toLowerCase();
+
+    const found = countries.filter(c =>
+        c.join(" ").toLowerCase().includes(term)
+    );
+
+    $("countryResults").innerHTML = found.length
+        ? found.map(c => `
+            <div class="country-row">
+                <span>${c[0]} ${escapeHTML(c[1])}</span>
+                <b>${escapeHTML(c[2])} · ${escapeHTML(c[3])}</b>
+            </div>
+        `).join("")
+        : "<p class='muted'>No country found.</p>";
+}
+
+$("countrySearch").addEventListener("input",e => {
+    searchCountries(e.target.value);
+});
+
+searchCountries();
+
+/* TRANSFERS */
+
+$("transferForm").addEventListener("submit",e => {
+    e.preventDefault();
+
+    const name = $("recipient").value.trim();
+    const contact = $("contact").value.trim();
+    const amount = Number($("amount").value);
+    const currency = $("sendCurrency").value;
+    const destination = $("destinationSelect").value;
+
+    if (!name || !contact || !Number.isFinite(amount) || amount <= 0) return;
+
+    const reference = "AT-DEMO-" +
+        Math.random().toString(36).slice(2,8).toUpperCase();
+
+    transactions.unshift([
+        "Demo transfer · "+name,
+        new Date().toLocaleString(),
+        "− "+formatMoney(amount,currency),
+        "out"
+    ]);
+
+    localStorage.setItem("atlas_transactions",JSON.stringify(transactions));
+    renderTransactions();
+
+    $("transferResult").style.display = "block";
+    $("transferResult").textContent =
+        "Demo transfer recorded for "+name+
+        " in "+destination+
+        ". Reference: "+reference+
+        ". No real money was transferred.";
+
+    $("transferForm").reset();
+});
+
+/* AI ASSISTANT */
+
+function getAIResponse(question) {
+    const q = question.toLowerCase();
+
+    if (q.includes("transfer") || q.includes("send money")) {
+        return "Open Transfers, enter the recipient's name, contact, amount, currency and destination country. Review your sample transfer. No real money is sent.";
+    }
+
+    if (q.includes("currency") || q.includes("exchange") || q.includes("rate")) {
+        return "AtlasPay supports sample currencies including USD, EUR, GBP, SOS, KES, AED, CAD, INR and JPY. Rates are examples, not live rates.";
+    }
+
+    if (q.includes("card") || q.includes("mastercard") || q.includes("visa")) {
+        return "The AtlasPay card is a fictional card design for this student project. It is not issued by Mastercard, Visa or a bank.";
+    }
+
+    if (q.includes("security") || q.includes("safe") || q.includes("password")) {
+        return "Never share your PIN, password, CVV or one-time verification code. Always use official financial websites and applications.";
+    }
+
+    if (q.includes("country") || q.includes("world") || q.includes("global")) {
+        return "Open Countries to explore the country directory, currencies and calling codes.";
+    }
+
+    if (q.includes("balance") || q.includes("wallet")) {
+        return "Your displayed wallet balance is fictional sample data. AtlasPay is not connected to a real bank account.";
+    }
+
+    if (q.includes("hello") || q.includes("hi") || q.includes("salaam")) {
+        return "Hello! 👋 Welcome to AtlasPay. How can I help you today?";
+    }
+
+    return "Thank you for contacting AtlasPay Support! I can help with transfers, currencies, cards, countries and online safety.";
+}
+
+function addMessage(text,type) {
+    const message = document.createElement("div");
+    message.className = "bubble "+type;
+    message.textContent = text;
+
+    $("messages").appendChild(message);
+    $("messages").scrollTop = $("messages").scrollHeight;
+}
+
+$("chatForm").addEventListener("submit",e => {
+    e.preventDefault();
+
+    const question = $("chatInput").value.trim();
+    if (!question) return;
+
+    addMessage(question,"user");
+    $("chatInput").value = "";
+
+    addMessage(getAIResponse(question),"bot");
+});
+
+document.querySelectorAll("[data-prompt]").forEach(button => {
+    button.addEventListener("click",() => {
+        const question = button.dataset.prompt;
+        addMessage(question,"user");
+        addMessage(getAIResponse(question),"bot");
+    });
+});
+
 </script>
-</body></html>
+
+</body>
+</html>
